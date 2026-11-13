@@ -42,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.94,
     },
+    {
+      url: `${SITE_URL}/tailors`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.95,
+    },
     ...SERVICE_PAGES.map(service => ({
       url: `${SITE_URL}/services/${service.slug}`,
       lastModified: now,
