@@ -168,25 +168,26 @@ export default function AboutPage() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold" style={{ color: "var(--text-primary)" }}>Our journey</h2>
         </div>
-        <div className="relative">
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px" style={{ background: "var(--border)" }} />
-          <div className="space-y-12">
+        <div className="relative mx-auto max-w-3xl md:max-w-none">
+          <div className="absolute left-4 top-0 bottom-0 w-px md:left-1/2" style={{ background: "var(--border)" }} />
+          <div className="space-y-6 md:space-y-12">
             {timeline.map((t, i) => (
-              <div key={t.year} className={`relative flex gap-8 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
-                <div className="flex-1 md:text-right pl-12 md:pl-0">
-                  {i % 2 === 0 && (
-                    <div className="p-5 rounded-2xl inline-block text-left" style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}>
-                      <span className="text-xs font-bold" style={{ color: "#06b6d4" }}>{t.year}</span>
-                      <h3 className="font-bold mt-1 mb-1" style={{ color: "var(--text-primary)" }}>{t.title}</h3>
-                      <p className="text-sm" style={{ color: "var(--text-muted)" }}>{t.desc}</p>
-                    </div>
-                  )}
+              <div key={t.year} className={`relative flex md:gap-8 ${i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"}`}>
+                <div className="flex-1 pl-14 md:pl-0 md:text-right">
+                  <div
+                    className={`block rounded-2xl p-5 text-left md:inline-block ${i % 2 === 0 ? "" : "md:hidden"}`}
+                    style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}
+                  >
+                    <span className="text-xs font-bold" style={{ color: "#06b6d4" }}>{t.year}</span>
+                    <h3 className="font-bold mt-1 mb-1" style={{ color: "var(--text-primary)" }}>{t.title}</h3>
+                    <p className="text-sm" style={{ color: "var(--text-muted)" }}>{t.desc}</p>
+                  </div>
                 </div>
-                <div className="absolute left-0 md:left-1/2 md:-translate-x-1/2 top-5 w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white z-10"
+                <div className="absolute left-0 top-5 z-10 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white md:left-1/2 md:-translate-x-1/2"
                   style={{ background: "linear-gradient(135deg,#06b6d4,#7c3aed)" }}>
                   {t.year.slice(2)}
                 </div>
-                <div className="flex-1 pl-12 md:pl-8">
+                <div className="hidden flex-1 pl-12 md:block md:pl-8">
                   {i % 2 !== 0 && (
                     <div className="p-5 rounded-2xl inline-block" style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}>
                       <span className="text-xs font-bold" style={{ color: "#06b6d4" }}>{t.year}</span>
