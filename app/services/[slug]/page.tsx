@@ -1,199 +1,23 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getServicePage, SERVICE_PAGES, SITE_URL } from "@/lib/service-pages";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { getService, services, SITE_URL } from "@/lib/site-content";
 
-type PageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
+type Props = { params: Promise<{ slug: string }> };
+export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }
+export async function generateMetadata({ params }: Props): Promise<Metadata> { const service = getService((await params).slug); if (!service) return { title:"Service not found" }; return { title: service.name, description: service.description, alternates:{ canonical:`${SITE_URL}/services/${service.slug}` }, openGraph:{ title:`${service.name} | Syberspace Solutions`, description:service.description, url:`${SITE_URL}/services/${service.slug}`, type:"website" } }; }
 
-export function generateStaticParams() {
-  return SERVICE_PAGES.map(service => ({ slug: service.slug }));
-}
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const service = getServicePage(slug);
-
-  if (!service) {
-    return {
-      title: "Service Not Found",
-    };
-  }
-
+export default async function ServicePage({ params }: Props) {
+  const service = getService((await params).slug); if (!service) notFound();
   const url = `${SITE_URL}/services/${service.slug}`;
-
-  return {
-    title: service.metaTitle,
-    description: service.metaDescription,
-    alternates: {
-      canonical: url,
-    },
-    keywords: [
-      service.primaryKeyword,
-      service.name,
-      service.shortName,
-      "AI automation for business owners",
-      "AI tools for website owners",
-      "Syberspace",
-    ],
-    openGraph: {
-      title: `${service.metaTitle} | Syberspace`,
-      description: service.metaDescription,
-      url,
-      type: "website",
-      siteName: "Syberspace",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${service.metaTitle} | Syberspace`,
-      description: service.metaDescription,
-    },
-  };
-}
-
-export default async function ServiceDetailPage({ params }: PageProps) {
-  const { slug } = await params;
-  const service = getServicePage(slug);
-
-  if (!service) notFound();
-
-  const url = `${SITE_URL}/services/${service.slug}`;
-  const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "@id": `${url}#service`,
-    name: service.name,
-    url,
-    description: service.metaDescription,
-    provider: { "@id": `${SITE_URL}/#organization` },
-    areaServed: [
-      { "@type": "Country", name: "Nigeria" },
-      { "@type": "Place", name: "Africa" },
-    ],
-    audience: {
-      "@type": "Audience",
-      audienceType: service.audience,
-    },
-    serviceType: service.primaryKeyword,
-  };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Services", item: `${SITE_URL}/services` },
-      { "@type": "ListItem", position: 3, name: service.name, item: url },
-    ],
-  };
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: service.faqs.map(faq => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
-  return (
-    <main className="min-h-screen" style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}>
-      {[serviceSchema, breadcrumbSchema, faqSchema].map((schema, index) => (
-        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      ))}
-
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <nav className="flex flex-wrap gap-2 text-sm" aria-label="Breadcrumb" style={{ color: "var(--text-muted)" }}>
-          <Link href="/" className="hover:underline" style={{ color: "var(--accent-cyan)" }}>Home</Link>
-          <span>/</span>
-          <Link href="/services" className="hover:underline" style={{ color: "var(--accent-cyan)" }}>Services</Link>
-          <span>/</span>
-          <span>{service.shortName}</span>
-        </nav>
-
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_360px] lg:items-start">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--accent-cyan)" }}>
-              {service.primaryKeyword}
-            </p>
-            <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">
-              {service.heroTitle}
-            </h1>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {service.heroDescription}
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link
-                href="/#booking"
-                className="inline-flex justify-center rounded-xl px-6 py-3 font-semibold transition-opacity hover:opacity-90"
-                style={{ background: "var(--accent-cyan)", color: "#0a0f1e" }}
-              >
-                Book a free AI audit
-              </Link>
-              <Link
-                href="/#contact"
-                className="inline-flex justify-center rounded-xl px-6 py-3 font-semibold"
-                style={{ border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}
-              >
-                Contact Syberspace
-              </Link>
-            </div>
-          </div>
-
-          <aside className="rounded-2xl p-6" style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}>
-            <h2 className="text-lg font-bold">Best for</h2>
-            <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              {service.audience}
-            </p>
-          </aside>
-        </div>
-      </section>
-
-      <section className="border-y py-16" style={{ borderColor: "var(--border)", background: "var(--bg-surface)" }}>
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div>
-            <h2 className="text-3xl font-bold">What you get</h2>
-            <ul className="mt-6 space-y-4">
-              {service.outcomes.map(outcome => (
-                <li key={outcome} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                  <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full" style={{ background: "var(--accent-cyan)" }} />
-                  <span>{outcome}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <h2 className="text-3xl font-bold">Common use cases</h2>
-            <ul className="mt-6 space-y-4">
-              {service.useCases.map(useCase => (
-                <li key={useCase} className="flex gap-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                  <span className="mt-2 h-2 w-2 flex-shrink-0 rounded-full" style={{ background: "var(--accent-cyan)" }} />
-                  <span>{useCase}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold">Questions about {service.shortName}</h2>
-        <div className="mt-6 space-y-4">
-          {service.faqs.map(faq => (
-            <details key={faq.question} className="rounded-2xl p-5" style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}>
-              <summary className="cursor-pointer font-semibold">{faq.question}</summary>
-              <p className="mt-3 text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                {faq.answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </section>
-    </main>
-  );
+  const schema = { "@context":"https://schema.org", "@type":"Service", name:service.name, description:service.description, url, provider:{ "@type":"ProfessionalService", name:"Syberspace Solutions", url:SITE_URL }, areaServed:["Nigeria","Africa","International"] };
+  return <><Navbar/><main className={`service-page tone-${service.tone}`}><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><section className="service-hero"><div className="shell"><nav aria-label="Breadcrumb"><Link href="/">Home</Link><span>/</span><Link href="/services">Services</Link><span>/</span><span>{service.navName}</span></nav><div className="service-hero-grid"><div><p className="eyebrow light">{service.eyebrow}</p><h1>{service.hero}</h1></div><div><p>{service.description}</p><Link className="button on-dark" href="/free-consultation">Discuss this service <span>↗</span></Link></div></div><div className="service-banner-image"><Image src="/images/consulting-team-lagos.png" alt="African business and technology professionals collaborating during a strategy session" fill sizes="(max-width: 820px) 100vw, 1240px" priority/><div><span>{service.name}</span><p>Strategy and delivery, working together.</p></div></div><div className="capability-line">{service.capabilities.map(item=><span key={item}>{item}</span>)}</div></div></section>
+  <section className="section service-problems"><div className="shell service-two-col"><div><p className="eyebrow">Where we help</p><h2>When this service<br/>makes sense.</h2></div><div className="numbered-list">{service.problems.map((problem,index)=><div key={problem}><span>0{index+1}</span><p>{problem}</p></div>)}</div></div></section>
+  <section className="section service-deliverables"><div className="shell service-two-col"><div><p className="eyebrow light">What we can deliver</p><h2>A focused engagement,<br/>shaped around the need.</h2><p>Scope is agreed after discovery so the work is proportionate to the problem, operating environment, and team.</p></div><ol>{service.deliverables.map((item,index)=><li key={item}><span>0{index+1}</span>{item}</li>)}</ol></div></section>
+  <section className="section service-process"><div className="shell"><div className="section-heading"><p className="eyebrow">Engagement process</p><h2>Clear stages. Visible decisions.</h2></div><div className="process-grid">{service.process.map((step,index)=><article key={step.title}><span>0{index+1}</span><div className="process-line"/><h3>{step.title}</h3><p>{step.text}</p></article>)}</div></div></section>
+  <section className="section service-faq"><div className="shell service-two-col"><div><p className="eyebrow">Common questions</p><h2>Useful context<br/>before we talk.</h2></div><div>{service.faqs.map(faq=><details key={faq.question}><summary>{faq.question}<span>+</span></summary><p>{faq.answer}</p></details>)}</div></div></section>
+  <section className="consultation-band"><div className="shell"><div><p className="eyebrow light">Start a conversation</p><h2>Let’s understand the problem first.</h2></div><div><p>Share the outcome you need, the systems involved, and what is getting in the way.</p><Link className="button on-dark" href="/free-consultation">Book a consultation <span>↗</span></Link></div></div></section></main><Footer/></>;
 }

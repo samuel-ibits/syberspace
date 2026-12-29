@@ -1,32 +1,31 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import CustomIcon from "@/components/CustomIcon";
 import FreeConsultationForm from "@/components/FreeConsultationForm";
-import Logo from "@/components/Logo";
-import { SITE_URL } from "@/lib/service-pages";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { SITE_URL } from "@/lib/site-content";
 
 const url = `${SITE_URL}/free-consultation`;
 
 export const metadata: Metadata = {
-  title: "Book a Free AI Consultation",
+  title: "Book a Technology Consultation",
   description:
-    "Book a free 30-minute Syberspace consultation for AI customer support, omni-platform automation, lead capture, and workflow automation.",
+    "Book a 30-minute Syberspace technology consultation to discuss your technology strategy, software, AI automation, infrastructure, or support needs.",
   alternates: {
     canonical: url,
   },
   openGraph: {
-    title: "Book a Free AI Consultation | Syberspace",
+    title: "Book a Technology Consultation | Syberspace",
     description:
-      "Use this page to book a free Syberspace consultation and share your website link before the call.",
+      "Use this page to book a Syberspace consultation and share the technology challenge you want to solve.",
     url,
     type: "website",
   },
 };
 
 const benefits = [
-  "Review your website or customer journey before the call.",
-  "Identify practical automation opportunities.",
-  "Map the best omni-platform support and lead capture setup.",
+  "Review your business challenge and the systems involved.",
+  "Identify the most practical technology options.",
+  "Discuss what can be delivered now and what needs a roadmap.",
   "Leave with clear next steps, even if you are not ready to build yet.",
 ];
 
@@ -35,51 +34,32 @@ export default function FreeConsultationPage() {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${url}#webpage`,
-    name: "Book a Free AI Consultation",
+    name: "Book a Technology Consultation",
     url,
     description: metadata.description,
     inLanguage: "en-NG",
     provider: { "@id": `${SITE_URL}/#organization` },
-    about: ["AI consultation", "AI customer support", "omni-platform automation", "lead capture automation"],
+    about: ["IT consulting", "software development", "AI automation", "cloud infrastructure"],
   };
 
   return (
-    <main className="min-h-screen" style={{ background: "var(--bg-base)", color: "var(--text-primary)" }}>
+    <><Navbar/><main className="consultation-page" id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
-      <section className="mx-auto grid min-h-screen max-w-7xl grid-cols-1 gap-10 px-4 py-8 sm:px-6 lg:grid-cols-[0.9fr_1fr] lg:items-center lg:px-8">
+      <section className="shell consultation-layout">
         <div>
-          <Link href="/" className="inline-flex items-center">
-            <Logo width={170} height={38} />
-          </Link>
-
-          <p className="mt-12 text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--accent-cyan)" }}>
-            Free 30-minute consultation
-          </p>
-          <h1 className="mt-4 text-4xl font-extrabold leading-tight sm:text-5xl">
-            Book a free AI consultation for your business
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed" style={{ color: "var(--text-muted)" }}>
-            Share your details and, if you have one, your website link. We will review it before the call and show where AI customer support, lead capture, or workflow automation can help.
-          </p>
-
-          <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <p className="eyebrow">A practical first conversation</p>
+          <h1>Book a technology consultation.</h1>
+          <p className="consultation-lede">Tell us what is changing, what is not working, or what you need to build. We will respond with the most useful next step—without sales pressure or technical jargon.</p>
+          <div className="consultation-benefits">
             {benefits.map(benefit => (
-              <div key={benefit} className="flex gap-3 rounded-xl p-4" style={{ background: "var(--bg-surface)", border: "1px solid var(--border)" }}>
-                <CustomIcon name="check" className="mt-0.5 h-4 w-4 flex-shrink-0" style={{ color: "var(--accent-cyan)" }} />
-                <span className="text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>{benefit}</span>
-              </div>
+              <div key={benefit}><span>✓</span>{benefit}</div>
             ))}
           </div>
-
-          <Link href="/" className="mt-8 inline-flex items-center gap-2 text-sm font-semibold hover:underline" style={{ color: "var(--accent-cyan)" }}>
-            <CustomIcon name="arrow-right" className="h-4 w-4 rotate-180" />
-            Back to full site
-          </Link>
+          <div className="calendar-fallback"><strong>Prefer to choose a time yourself?</strong><a href="https://calendar.app.google/syberspace" target="_blank" rel="noreferrer">Open our calendar ↗</a></div>
         </div>
-
         <FreeConsultationForm />
       </section>
-    </main>
+    </main><Footer/></>
   );
 }

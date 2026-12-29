@@ -5,12 +5,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import CustomIcon from "@/components/CustomIcon";
 
 const services = [
-  "Omni-platform AI customer support",
-  "AI chatbot for my website",
-  "Lead capture automation",
-  "Workflow automation",
-  "Data analysis and dashboards",
-  "Web scraping or data cleaning",
+  "IT consulting and digital transformation",
+  "Custom software development",
+  "AI consulting and automation",
+  "Cloud and IT infrastructure",
+  "Technical support and maintenance",
   "Not sure yet",
 ];
 
@@ -80,7 +79,7 @@ export default function FreeConsultationForm() {
               Consultation booked
             </h2>
             <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed" style={{ color: "var(--text-muted)" }}>
-              A calendar invite has been sent to {submittedEmail}. We will review the details before the call.
+              Your request has been received for {submittedEmail}. We will review the details and confirm the next available consultation time.
             </p>
             {meetLink && (
               <a
@@ -148,7 +147,7 @@ export default function FreeConsultationForm() {
               className="flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold disabled:opacity-60"
               style={{ background: "var(--accent-cyan)", color: "#0a0f1e" }}
             >
-              {sending ? "Booking..." : "Book my free consultation"}
+              {sending ? "Sending request..." : "Request a consultation"}
               <CustomIcon name="arrow-right" className="h-4 w-4" />
             </motion.button>
           </motion.form>
